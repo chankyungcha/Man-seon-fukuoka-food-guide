@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#fff8ef"/>
+<title>후쿠오카 맛집 가이드</title>
+<style>
+:root {
+ --bg:#fff8ef; --card:#fff; --ink:#211b17; --sub:#7c6c60; --line:#eadfd5;
+ --accent:#d65a31; --soft:#f7e3d9; --dark:#392c25; --gold:#c99a2e;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif}
+.wrap{max-width:760px;margin:0 auto;min-height:100vh;padding:0 16px 86px}
+.hero{padding:28px 4px 16px}
+.kicker{font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.08em}
+h1{font-size:30px;line-height:1.2;margin:7px 0 8px}
+.hero p{margin:0;color:var(--sub);font-size:15px;line-height:1.6}
+.search{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 75%,transparent);padding:10px 0 14px}
+.search input{width:100%;border:1px solid var(--line);background:#fff;border-radius:16px;padding:15px 16px;font-size:16px;outline:none;box-shadow:0 6px 18px rgba(53,35,25,.05)}
+.cats{display:flex;gap:8px;overflow:auto;padding:2px 0 14px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--dark);border-radius:999px;padding:10px 13px;font-size:14px;font-weight:750;cursor:pointer}
+.chip.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+.meta{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 12px}
+.meta strong{font-size:17px}
+.meta span{font-size:13px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:1fr;gap:11px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:0 6px 20px rgba(73,45,29,.05)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.name{font-size:18px;font-weight:850;line-height:1.35}
+.badge{flex:0 0 auto;font-size:11px;font-weight:900;background:#fff4c9;color:#7d5a00;padding:6px 8px;border-radius:999px}
+.verifybadge{display:inline-block;font-size:10px;font-weight:850;margin-top:7px;padding:5px 7px;border-radius:999px;background:#eef8ee;color:#3c7140}.verifybadge.check{background:#fff1e4;color:#9a5a2c}
+.cat{font-size:12px;font-weight:800;color:var(--accent);margin-top:7px}
+.memo{font-size:14px;color:var(--sub);line-height:1.55;margin:8px 0 14px;min-height:22px}
+.actions{display:flex;gap:8px}
+.mapbtn{display:block;width:100%;text-align:center;text-decoration:none;color:#fff;background:var(--accent);border-radius:13px;padding:12px 10px;font-size:14px;font-weight:850}
+.empty{text-align:center;padding:60px 10px;color:var(--sub)}
+.notice{margin:16px 0 0;background:#fff3e8;border:1px solid #efd2bd;color:#725546;border-radius:16px;padding:13px 14px;font-size:12px;line-height:1.55}
+footer{text-align:center;color:#9a8a7e;font-size:12px;margin-top:26px}
+
+.tools{display:flex;justify-content:flex-end;gap:8px;margin:14px 0 2px;flex-wrap:wrap}
+.toolbtn{border:1px solid var(--line);background:#fff;color:var(--dark);border-radius:999px;padding:9px 12px;font-size:12px;font-weight:850;cursor:pointer;box-shadow:0 4px 12px rgba(53,35,25,.04)}
+.modalback{display:none;position:fixed;inset:0;background:rgba(25,18,14,.48);z-index:50;padding:18px;align-items:flex-end;justify-content:center}
+.modalback.show{display:flex}
+.modal{width:min(720px,100%);max-height:82vh;overflow:auto;background:var(--bg);border-radius:24px 24px 16px 16px;padding:20px;box-shadow:0 -10px 40px rgba(0,0,0,.18)}
+.modalhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.modalhead h2{font-size:21px;margin:0}
+.close{border:0;background:#fff;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}
+.phrase{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin:8px 0}
+.phrase b{display:block;font-size:15px;margin-bottom:4px}
+.jp{font-size:16px;font-weight:800}
+.read{font-size:12px;color:var(--sub);margin-top:3px}
+.apply{font-size:11px;color:#9a8a7e;line-height:1.55;margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
+.calcbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.calcrow{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.money{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px;font-size:16px}
+.swap{font-size:20px}
+.rate{font-size:12px;color:var(--sub);margin-top:10px;line-height:1.55}
+
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <section class="hero">
+   <div class="kicker">FUKUOKA FOOD GUIDE</div>
+   <h1>후쿠오카에서<br>오늘 뭐 먹지? 🇯🇵</h1>
+   <p>맛집콜렉터 며느리가 모아둔 맛집을 골라보고,<br>마음에 들면 바로 Google 지도로 이동하세요.</p>
+   <div class="tools">
+     <button class="toolbtn" onclick="openModal('phrases')">💬 간단 일본어 회화</button>
+     <button class="toolbtn" onclick="openModal('yen')">💴 엔화 환율 계산기</button>
+   </div>
+ </section>
+
+ <div class="search"><input id="q" placeholder="맛집 이름이나 메뉴 검색 🔎" autocomplete="off"/></div>
+ <div class="cats" id="cats"></div>
+ <div class="meta"><strong id="title">전체 맛집</strong><span id="count"></span></div>
+ <div class="grid" id="grid"></div>
+ <div class="notice">※ 2026년 8월 기준으로 매장과 Google 지도 링크를 확인해 정리했어요. 영업시간·휴무·예약 여부는 바뀔 수 있으니 방문 전 Google 지도에서 최신 정보를 확인해 주세요.</div>
+ <footer>Made with ❤️ for Fukuoka trip</footer>
+</div>
+
+<div class="modalback" id="phrases" onclick="backClose(event,'phrases')">
+ <div class="modal">
+  <div class="modalhead"><h2>💬 간단 일본어 회화</h2><button class="close" onclick="closeModal('phrases')">×</button></div>
+  <div class="phrase"><b>안녕하세요</b><div class="jp">こんにちは</div><div class="read">곤니치와</div></div>
+  <div class="phrase"><b>감사합니다</b><div class="jp">ありがとうございます</div><div class="read">아리가토 고자이마스</div></div>
+  <div class="phrase"><b>○명이에요</b><div class="jp">○人です</div><div class="read">○닌 데스</div><div class="apply">1명 ひとり(히토리) · 2명 ふたり(후타리) · 3명 さんにん(산닌) · 4명 よにん(요닌) · 5명 ごにん(고닌)</div></div>
+  <div class="phrase"><b>○명 자리 있나요?</b><div class="jp">○人ですが、席はありますか？</div><div class="read">○닌 데스가, 세키와 아리마스카?</div><div class="apply">예) 1명: 히토리 데스가… · 2명: 후타리 데스가… · 3명: 산닌 데스가… · 4명: 요닌 데스가… · 5명: 고닌 데스가…</div></div>
+  <div class="phrase"><b>이거 ○개 주세요</b><div class="jp">これを○つください</div><div class="read">코레오 ○츠 쿠다사이</div><div class="apply">1개 ひとつ(히토츠) · 2개 ふたつ(후타츠) · 3개 みっつ(밋츠) · 4개 よっつ(욧츠) · 5개 いつつ(이츠츠)</div></div>
+  <div class="phrase"><b>추천 메뉴가 뭐예요?</b><div class="jp">おすすめは何ですか？</div><div class="read">오스스메와 난데스카?</div></div>
+  <div class="phrase"><b>한국어 메뉴 있나요?</b><div class="jp">韓国語のメニューはありますか？</div><div class="read">칸코쿠고노 메뉴와 아리마스카?</div></div>
+  <div class="phrase"><b>계산해 주세요</b><div class="jp">お会計お願いします</div><div class="read">오카이케이 오네가이시마스</div></div>
+  <div class="phrase"><b>화장실은 어디예요?</b><div class="jp">トイレはどこですか？</div><div class="read">토이레와 도코데스카?</div></div>
+  <div class="phrase"><b>여기까지 가 주세요</b><div class="jp">ここまでお願いします</div><div class="read">코코마데 오네가이시마스</div></div>
+ </div>
+</div>
+
+<div class="modalback" id="yen" onclick="backClose(event,'yen')">
+ <div class="modal">
+  <div class="modalhead"><h2>💴 엔화 환율 계산기</h2><button class="close" onclick="closeModal('yen')">×</button></div>
+  <div class="calcbox">
+   <div class="calcrow">
+    <div><small>일본 엔 (¥)</small><input class="money" id="jpy" type="number" inputmode="decimal" placeholder="1000"></div>
+    <div class="swap">→</div>
+    <div><small>한국 원 (₩)</small><input class="money" id="krw" type="number" inputmode="decimal" placeholder="약 9,000"></div>
+   </div>
+   <div class="rate">
+    <div><strong id="rateText">환율 불러오는 중...</strong> <button class="toolbtn" style="padding:6px 9px;margin-left:5px" onclick="fetchRate(true)">↻ 새로고침</button></div>
+    <div id="rateSource" style="margin-top:5px">Frankfurter 환율 API 연결 중</div>
+    <input id="rate" type="hidden" value="9.00">
+   </div>
+  </div>
+ </div>
+</div>
+
+<script>
+
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function backClose(e,id){if(e.target.id===id)closeModal(id)}
+const jpy=document.getElementById('jpy'), krw=document.getElementById('krw'), rate=document.getElementById('rate');
+const rateText=document.getElementById('rateText'), rateSource=document.getElementById('rateSource');
+let lastEdited='jpy';
+
+function yenToWon(){
+  if(!jpy.value){krw.value='';return}
+  krw.value=Math.round(Number(jpy.value)*Number(rate.value));
+}
+function wonToYen(){
+  if(!krw.value){jpy.value='';return}
+  jpy.value=Math.round(Number(krw.value)/Number(rate.value));
+}
+jpy.addEventListener('input',()=>{lastEdited='jpy';yenToWon()});
+krw.addEventListener('input',()=>{lastEdited='krw';wonToYen()});
+
+async function fetchRate(force=false){
+  rateText.textContent='환율 불러오는 중...';
+  rateSource.textContent='Frankfurter 환율 API 연결 중';
+  try{
+    const res=await fetch('https://api.frankfurter.dev/v2/rate/JPY/KRW',{cache:force?'reload':'default'});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const d=await res.json();
+    const value=Number(d.rate);
+    if(!Number.isFinite(value)) throw new Error('잘못된 환율 데이터');
+    rate.value=value.toFixed(4);
+    rateText.textContent=`1엔 = ${value.toFixed(2)}원`;
+    const date=d.date ? ` · 기준 ${d.date}` : '';
+    rateSource.textContent=`Frankfurter 자동 환율${date}`;
+    if(lastEdited==='krw') wonToYen(); else yenToWon();
+  }catch(err){
+    rate.value='9.00';
+    rateText.textContent='자동 환율 연결 실패 · 임시 1엔 = 9.00원';
+    rateSource.textContent='인터넷 연결 후 ↻ 새로고침을 눌러주세요.';
+    if(lastEdited==='krw') wonToYen(); else yenToWon();
+  }
+}
+fetchRate();
+
+const DATA = [{"name": "요시즈카 우나기야", "cat": "장어·해산물", "memo": "장어덮밥 · 차차 최애맛집", "pick": true, "verified": true, "mapQuery": "요시즈카 우나기야 福岡"}, {"name": "산다이메 겐나이", "cat": "장어·해산물", "memo": "장어덮밥 · 저녁 영업 메모", "verified": true, "mapQuery": "산다이메 겐나이 福岡"}, {"name": "캇포 요시다 (割烹よし田)", "cat": "장어·해산물", "memo": "고마사바·오징어회 · 성시경 맛집 메모", "verified": true, "mapQuery": "캇포 요시다 福岡"}, {"name": "우루후", "cat": "장어·해산물", "memo": "복어 코스요리", "verified": true, "mapQuery": "우루후 福岡"}, {"name": "로바타노 이토 오카시", "cat": "장어·해산물", "memo": "오호리공원 근처 · 장어구이·연어구이 정식 · 조식맛집 · 예약 필수", "verified": true, "mapQuery": "로바타노 이토 오카시 福岡", "mapUrl": "https://maps.app.goo.gl/HngZt2udoSjBgBKp8"}, {"name": "카네카츠쇼쿠도", "cat": "장어·해산물", "memo": "카이센동 · 수산시장", "verified": true, "mapQuery": "카네카츠쇼쿠도 福岡"}, {"name": "우나기토코로 린 (うなぎ処 麟)", "cat": "장어·해산물", "memo": "국산 장어 전문점", "verified": true, "mapQuery": "우나기토코로 린 福岡"}, {"name": "우나기토코로 야마미치 (うなぎ処 山道)", "cat": "장어·해산물", "memo": "장어 전문점", "verified": true, "mapQuery": "우나기토코로 야마미치 福岡"}, {"name": "식당 미츠 (食堂みつ)", "cat": "장어·해산물", "memo": "야나기바시 시장 · 해산물 정식/카이센동", "verified": true, "mapQuery": "식당 미츠 福岡"}, {"name": "메시아 코야마 파킹", "cat": "야키토리·이자카야", "memo": "めしや コヤマパーキング · 이자카야", "pick": true, "verified": true, "mapQuery": "메시아 코야마 파킹 福岡"}, {"name": "키타로스시", "cat": "스시·회", "memo": "여러 초밥 단품 주문", "verified": true, "mapQuery": "키타로스시 福岡"}, {"name": "기승전결 스시", "cat": "스시·회", "memo": "스시 코스 메모", "mapUrl": "https://www.google.com/maps/place/Kishotenketsu/@33.587086,130.4162308,16z/data=!3m1!4b1!4m6!3m5!1s0x35419100746d4f91:0x50435704bcb4889d!8m2!3d33.587086!4d130.4162308!16s%2Fg%2F11x_rrjg_q?entry=ttu&g_ep=EgoyMDI2MDgxNi4wIKXMDSoASAFQAw%3D%3D", "verified": true, "mapQuery": "기승전결 스시 福岡"}, {"name": "겐쥬 스시오마카세", "cat": "스시·회", "memo": "런치·디너 오마카세", "verified": true, "mapQuery": "겐쥬 스시오마카세 福岡", "mapUrl": "https://maps.app.goo.gl/PpNih6TD6QNS4WAp9"}, {"name": "aoki 야키토리 오마카세", "cat": "야키니쿠·고기", "memo": "오마카세", "verified": true, "mapQuery": "aoki 야키토리 오마카세 福岡"}, {"name": "스기타마 텐진점", "cat": "스시·회", "memo": "스시·술·안주", "verified": true, "mapQuery": "스기타마 텐진점 福岡"}, {"name": "유키하나 (雪花)", "cat": "야키니쿠·고기", "memo": "숙성육&해산물 코스요리", "verified": true, "mapQuery": "유키하나 福岡"}, {"name": "야키니쿠 HACHI HACHI 텐진 솔라리아점", "cat": "야키니쿠·고기", "memo": "야키니쿠 88", "verified": true, "mapQuery": "야키니쿠 HACHI HACHI 텐진 솔라리아점 福岡"}, {"name": "와라야키 미깡", "cat": "야키니쿠·고기", "memo": "이자카야 · 만원대 고기/술", "verified": true, "mapQuery": "와라야키 미깡 福岡"}, {"name": "교토가츠규", "cat": "야키니쿠·고기", "memo": "규카츠", "verified": true, "mapQuery": "교토가츠규 福岡"}, {"name": "점보 함바그스테이크&오므라이스", "cat": "야키니쿠·고기", "memo": "오호리 근처 · 함바그·오므라이스", "verified": true, "mapQuery": "점보 함바그스테이크&오므라이스 福岡", "mapUrl": "https://maps.app.goo.gl/xcdga37pNTn3pgLs5"}, {"name": "니쿠이치", "cat": "야키니쿠·고기", "memo": "야키니쿠", "verified": true, "mapQuery": "니쿠이치 福岡"}, {"name": "호르몬 야마쇼", "cat": "야키니쿠·고기", "memo": "야키니쿠·호르몬", "verified": true, "mapQuery": "호르몬 야마쇼 福岡"}, {"name": "봄바키친", "cat": "야키니쿠·고기", "memo": "치킨난반", "verified": true, "mapQuery": "봄바키친 福岡"}, {"name": "하카타 모츠쇼 총본점", "cat": "모츠나베·전골", "memo": "博多もつ将 総本店", "verified": true, "mapQuery": "하카타 모츠쇼 총본점 福岡"}, {"name": "규모츠나베 오오이시 미노시마점", "cat": "모츠나베·전골", "memo": "牛もつ鍋 おおいし 美野島店", "verified": true, "mapQuery": "규모츠나베 오오이시 미노시마점 福岡"}, {"name": "카와미야 모츠나베", "cat": "모츠나베·전골", "memo": "모츠나베·함바그 같이 먹는 곳", "verified": true, "mapQuery": "카와미야 모츠나베 福岡", "mapUrl": "https://maps.app.goo.gl/ykfgcRYzXJoXoHVk8"}, {"name": "하카타 모츠나베 히비키", "cat": "모츠나베·전골", "memo": "명란 모츠나베", "verified": true, "mapQuery": "하카타 모츠나베 히비키 福岡"}, {"name": "키스이마루 하카타", "cat": "모츠나베·전골", "memo": "덴푸라·명란 무한 메모", "verified": true, "mapQuery": "키스이마루 하카타 福岡"}, {"name": "스미게키죠 무사시자", "cat": "야키토리·이자카야", "memo": "이자카야", "verified": true, "mapQuery": "스미게키죠 무사시자 福岡"}, {"name": "나가라쿠", "cat": "야키토리·이자카야", "memo": "이자카야", "verified": true, "mapQuery": "나가라쿠 福岡"}, {"name": "토리토리켄큐단", "cat": "야키토리·이자카야", "memo": "야키토리", "verified": true, "mapQuery": "토리토리켄큐단 福岡"}, {"name": "바카토아호", "cat": "야키토리·이자카야", "memo": "야키니쿠/이자카야 · 새벽까지", "verified": true, "mapQuery": "바카토아호 福岡"}, {"name": "washokudou sai", "cat": "야키토리·이자카야", "memo": "이자카야 · 늦은 시간", "verified": true, "mapQuery": "washokudou sai 福岡"}, {"name": "온에어 바", "cat": "야키토리·이자카야", "memo": "한국 유튜버 사장 운영 메모", "verified": true, "mapQuery": "온에어 바 福岡", "mapUrl": "https://maps.app.goo.gl/2GLwPoZQqtFoJ6S2A"}, {"name": "야카타부네", "cat": "야키토리·이자카야", "memo": "나카스 배 위 코스요리 · 예약제", "verified": true, "mapQuery": "야카타부네 福岡", "mapUrl": "https://maps.app.goo.gl/C5XSv8DDN4sZMgaq6"}, {"name": "야키토리 마츠모토", "cat": "야키토리·이자카야", "memo": "야키토리", "verified": true, "mapQuery": "야키토리 마츠모토 福岡"}, {"name": "이치타카", "cat": "야키토리·이자카야", "memo": "모츠나베·이자카야", "verified": true, "mapQuery": "이치타카 福岡"}, {"name": "유시오", "cat": "야키니쿠·고기", "memo": "야키니쿠 전문점", "verified": true, "mapQuery": "유시오 福岡"}, {"name": "사보리바", "cat": "야키토리·이자카야", "memo": "늦은 시간", "verified": true, "mapQuery": "사보리바 福岡"}, {"name": "넘버샷", "cat": "야키토리·이자카야", "memo": "이자카야", "verified": true, "mapQuery": "넘버샷 福岡"}, {"name": "야키니꾸 아카탄", "cat": "야키토리·이자카야", "memo": "이자카야", "verified": true, "mapQuery": "야키니꾸 아카탄 福岡", "mapUrl": "https://maps.app.goo.gl/VWFxh4XgqbCuVpnq5"}, {"name": "라쿠가키 기온점", "cat": "야키토리·이자카야", "memo": "예약 필수 메모", "verified": true, "mapQuery": "라쿠가키 기온점 福岡"}, {"name": "하카타 카이센 킨모쿠세이", "cat": "장어·해산물", "memo": "博多海鮮 金木犀 · 카이센동", "verified": true, "mapQuery": "하카타 카이센 킨모쿠세이 福岡"}, {"name": "네오 메구스타", "cat": "야키토리·이자카야", "memo": "서서 먹는 오뎅바", "verified": true, "mapQuery": "네오 메구스타 福岡"}, {"name": "다이산쿄신마루 (第三共進丸)", "cat": "야키토리·이자카야", "memo": "해산물 이자카야 · 쇼츄 메모", "verified": true, "mapQuery": "다이산쿄신마루 福岡"}, {"name": "코우시캠프", "cat": "야키토리·이자카야", "memo": "야키니쿠+안주류", "verified": true, "mapQuery": "코우시캠프 福岡", "mapUrl": "https://maps.app.goo.gl/tsywi1V9etzoaNTq9"}, {"name": "사카바 소쿠리바", "cat": "야키토리·이자카야", "memo": "술집", "verified": true, "mapQuery": "사카바 소쿠리바 福岡", "mapUrl": "https://maps.app.goo.gl/bNpG746Z6bWjyazz8"}, {"name": "니쿠로바타 지나리", "cat": "야키니쿠·고기", "memo": "肉炉端じなり · 기온", "verified": true, "mapQuery": "니쿠로바타 지나리 福岡"}, {"name": "야키토리 우타우", "cat": "야키토리·이자카야", "memo": "사케 · 차차 메모 별점", "pick": true, "verified": true, "mapQuery": "야키토리 우타우 福岡", "mapUrl": "https://maps.app.goo.gl/oMfZeCgmxBVH1vjd6"}, {"name": "야키토리 마코", "cat": "야키토리·이자카야", "memo": "오마카세·술 라인업 좋음", "verified": true, "mapQuery": "야키토리 마코 福岡"}, {"name": "친푼칸푼 하루요시", "cat": "야키토리·이자카야", "memo": "새벽까지", "verified": true, "mapQuery": "친푼칸푼 하루요시 福岡"}, {"name": "이타다키 야키니꾸", "cat": "야키토리·이자카야", "memo": "새벽까지", "verified": true, "mapQuery": "이타다키 야키니꾸 福岡", "mapUrl": "https://maps.app.goo.gl/timaK9f11bXrUz1T7"}, {"name": "시치린야", "cat": "야키토리·이자카야", "memo": "야키니쿠 · 늦은 시간", "verified": true, "mapQuery": "시치린야 福岡"}, {"name": "야키토리 츠무구", "cat": "야키토리·이자카야", "memo": "야키토리", "verified": true, "mapQuery": "야키토리 츠무구 福岡"}, {"name": "하카타야 가와바타점", "cat": "야키토리·이자카야", "memo": "이자카야", "verified": true, "mapQuery": "하카타야 가와바타점 福岡", "mapUrl": "https://maps.app.goo.gl/MtEQ8YVRezuGxFU76"}, {"name": "시나리 우동", "cat": "면요리", "memo": "월요일 휴무 메모", "verified": true, "mapQuery": "시나리 우동 福岡"}, {"name": "하카타 잇소우 라멘 나카스점", "cat": "면요리", "memo": "야간 라멘", "verified": true, "mapQuery": "하카타 잇소우 라멘 나카스점 福岡"}, {"name": "라멘 나오토", "cat": "면요리", "memo": "라멘", "verified": true, "mapQuery": "라멘 나오토 福岡"}, {"name": "멘야 잇시", "cat": "면요리", "memo": "라멘 · 늦은 시간", "verified": true, "mapQuery": "멘야 잇시 福岡", "mapUrl": "https://maps.app.goo.gl/rhK2epWSdk31piof9"}, {"name": "우오추 카이센동", "cat": "면요리", "memo": "카이센동/우동 계열", "verified": true, "mapQuery": "우오추 카이센동 福岡", "mapUrl": "https://maps.app.goo.gl/LerGh9EATm8QmvZs6"}, {"name": "이나바우동", "cat": "면요리", "memo": "우동 · 차차 메모 '미친맛집에 나온 곳'", "verified": true, "mapQuery": "이나바우동 福岡"}, {"name": "만다 우동 텐진", "cat": "면요리", "memo": "萬田うどん 天神", "verified": true, "mapQuery": "만다 우동 텐진 福岡"}, {"name": "와카바 돈카츠 별관", "cat": "돈카츠·정식", "memo": "돈카츠 · 점심", "verified": true, "mapQuery": "와카바 돈카츠 별관 福岡"}, {"name": "돈카츠 요시다", "cat": "돈카츠·정식", "memo": "화·수 휴무 메모", "verified": true, "mapQuery": "돈카츠 요시다 福岡"}, {"name": "오카노커리", "cat": "돈카츠·정식", "memo": "카레", "verified": true, "mapQuery": "오카노커리 福岡"}, {"name": "이케다센교 카이센동", "cat": "돈카츠·정식", "memo": "카이센동", "verified": true, "mapQuery": "이케다센교 카이센동 福岡", "mapUrl": "https://maps.app.goo.gl/CayT41LCUmrzge8VA"}, {"name": "하카타 규마부시 무사시", "cat": "돈카츠·정식", "memo": "규마부시 · 스테이크 덮밥", "verified": true, "mapQuery": "하카타 규마부시 무사시 福岡"}, {"name": "치즈카", "cat": "돈카츠·정식", "memo": "아침 정식", "verified": true, "mapQuery": "치즈카 福岡"}, {"name": "키쿠야 철판야키니꾸", "cat": "돈카츠·정식", "memo": "런치세트 추천", "verified": true, "mapQuery": "키쿠야 철판야키니꾸 福岡"}, {"name": "키스이테이", "cat": "돈카츠·정식", "memo": "회덮밥 정식", "verified": true, "mapQuery": "키스이테이 福岡"}, {"name": "나리타야", "cat": "돈카츠·정식", "memo": "모츠나베·카레", "verified": true, "mapQuery": "나리타야 福岡"}, {"name": "히츠마부시 비쵸", "cat": "돈카츠·정식", "memo": "히츠마부시", "verified": false, "mapQuery": "히츠마부시 비쵸 福岡"}, {"name": "하카타 타키교자 이케폰", "cat": "돈카츠·정식", "memo": "규동덮밥", "verified": true, "mapQuery": "하카타 타키교자 이케폰 福岡"}, {"name": "시치린 런치 스테이크덮밥", "cat": "돈카츠·정식", "memo": "런치 · 스테이크덮밥", "verified": true, "mapQuery": "시치린 런치 스테이크덮밥 福岡", "mapUrl": "https://maps.app.goo.gl/vvp66a4YcDx9ZtoG8"}, {"name": "교자 니노니 미나미텐진점", "cat": "돈카츠·정식", "memo": "교자·이자카야", "verified": true, "mapQuery": "교자 니노니 미나미텐진점 福岡"}, {"name": "치카에", "cat": "돈카츠·정식", "memo": "일본식 정식 · 점심 특선", "verified": true, "mapQuery": "치카에 福岡"}, {"name": "하카타 미야치쿠", "cat": "야키니쿠·고기", "memo": "宮崎牛 철판구이 런치 · 등심 추천", "verified": true, "mapQuery": "하카타 미야치쿠 福岡"}, {"name": "이마이즈미 함바그", "cat": "돈카츠·정식", "memo": "함바그 · 수요일 휴무 메모", "verified": true, "mapQuery": "이마이즈미 함바그 福岡", "mapUrl": "https://maps.app.goo.gl/vdP1KomEUCkTbWrn6"}, {"name": "요시카와 야키토리", "cat": "돈카츠·정식", "memo": "오리 스테이크시키기 메모", "verified": true, "mapQuery": "요시카와 야키토리 福岡", "mapUrl": "https://maps.app.goo.gl/V3BWmePyHZXabHraA"}, {"name": "히시무라 도미오차즈케", "cat": "돈카츠·정식", "memo": "도미 오차즈케 · 점심", "verified": true, "mapQuery": "히시무라 도미오차즈케 福岡"}, {"name": "리카엔 다이묘 본점", "cat": "야키니쿠·고기", "memo": "利花苑 大名本店 · 야키니쿠", "verified": true, "mapQuery": "리카엔 다이묘 본점 福岡"}, {"name": "이나다야 SUN", "cat": "돈카츠·정식", "memo": "豚マニア丼 稲田屋 SUN · 부타동", "verified": true, "mapQuery": "이나다야 SUN 福岡"}, {"name": "가람 카레", "cat": "양식·철판·카페", "memo": "카레 · 오픈런 추천 메모", "verified": true, "mapQuery": "가람 카레 福岡"}, {"name": "야키니쿠 초스케", "cat": "양식·철판·카페", "memo": "코스로 나옴", "verified": true, "mapQuery": "야키니쿠 초스케 福岡", "mapUrl": "https://maps.app.goo.gl/NoEi5dVT526H3Hfv8"}, {"name": "류엔 룸식", "cat": "양식·철판·카페", "memo": "야키니쿠 단품 추천", "verified": true, "mapQuery": "류엔 룸식 福岡", "mapUrl": "https://maps.app.goo.gl/1jkXEk22uzYRXBjh6"}, {"name": "하카타 텐푸라 타카오 후쿠오카 PARCO점", "cat": "양식·철판·카페", "memo": "텐동&덴푸라 정식 · 현재 영업 지점으로 연결", "verified": true, "mapQuery": "하카타 텐푸라 타카오 후쿠오카 PARCO점 福岡"}, {"name": "피체리아 다 가에타노", "cat": "양식·철판·카페", "memo": "피자 · 차차 메모 '진짜 존맛'", "verified": true, "mapQuery": "피체리아 다 가에타노 福岡"}, {"name": "TOFFEE park", "cat": "양식·철판·카페", "memo": "두유라떼 · 나카스 강변 카페", "verified": true, "mapQuery": "TOFFEE park 福岡"}, {"name": "사카쇼 스가와라", "cat": "양식·철판·카페", "memo": "산토리 드림 생맥주 · 아침부터 가능", "verified": true, "mapQuery": "사카쇼 스가와라 福岡"}, {"name": "이토요카시", "cat": "양식·철판·카페", "memo": "아침식사", "verified": true, "mapQuery": "이토요카시 福岡", "mapUrl": "https://maps.app.goo.gl/kgWnJzLhzCceoR9K9"}, {"name": "나미하노유 온천", "cat": "양식·철판·카페", "memo": "온천 후 100엔 스시 메모", "verified": true, "mapQuery": "나미하노유 온천 福岡"}];
+const CATS = [["전체", "🗺️"], ["차차 PICK", "⭐"], ["확인 필요", "⚠️"], ["스시·회", "🍣"], ["장어·해산물", "🐟"], ["야키니쿠·고기", "🥩"], ["모츠나베·전골", "🍲"], ["야키토리·이자카야", "🍢"], ["면요리", "🍜"], ["돈카츠·정식", "🍚"], ["양식·철판·카페", "🍳"]];
+let active="전체";
+const cats=document.getElementById("cats"), grid=document.getElementById("grid"), q=document.getElementById("q");
+function mapUrl(name) {
+  return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(name);
+}
+function renderCats(){
+ cats.innerHTML=CATS.map(([c,e])=>`<button class="chip ${active===c?'active':''}" data-c="${c}">${e} ${c}</button>`).join("");
+ cats.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{active=b.dataset.c;renderCats();render();});
+}
+function render(){
+ const term=q.value.trim().toLowerCase();
+ let arr=DATA.filter(r=> active==="전체" ? true : active==="차차 PICK" ? r.pick : active==="확인 필요" ? !r.verified : r.cat===active);
+ if(term) arr=arr.filter(r=>(r.name+" "+r.memo+" "+r.cat).toLowerCase().includes(term));
+ document.getElementById("title").textContent=active==="전체"?"전체 맛집":active;
+ document.getElementById("count").textContent=arr.length+"곳";
+ grid.innerHTML=arr.length?arr.map(r=>`
+ <article class="card">
+   <div class="top"><div class="name">${r.name}</div>${r.pick?'<div class="badge">⭐ 차차 PICK</div>':''}</div>
+   <div class="cat">${r.cat}</div>
+   <div class="verifybadge ${r.verified?'':'check'}">${r.verified?'✓ 2026.08 매장 확인':'⚠ 상호/매장 재확인 필요'}</div>
+   <div class="memo">${r.memo||''}</div>
+   <div class="actions"><a class="mapbtn" target="_blank" rel="noopener" href="${r.mapUrl || mapUrl(r.mapQuery || (r.name+" 福岡"))}">📍 Google 지도에서 보기</a></div>
+ </article>`).join(""):`<div class="empty">조건에 맞는 맛집이 없어요 🥲</div>`;
+}
+q.addEventListener("input",render);
+renderCats(); render();
+</script>
+</body></html>
